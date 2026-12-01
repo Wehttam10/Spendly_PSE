@@ -7,13 +7,11 @@ Domain: Smart Financial.
 
 | Name | Student ID | Role |
 | --- | --- | --- |
-| Jeslyn Ang Zhi Ying (Group Leader) | 0377418 | |
-| Ee Zi Xuan | 0380003 | |
-| Matthew Lim Yi Hong | 0375947 | |
-| Sun Chenxi | 0386077 | |
-| He Mingzhe | 0383922 | |
-
-Fill in the Role column (e.g. analyst, designer, developer, tester, Scrum Master).
+| Jeslyn Ang Zhi Ying | 0377418 | Group Leader |
+| Ee Zi Xuan | 0380003 | Developer |
+| Matthew Lim Yi Hong | 0375947 | System Analyst |
+| Sun Chenxi | 0386077 | Tester |
+| He Mingzhe | 0383922 | System Designer |
 
 ## Repository structure (follows the SDLC phases in the assignment brief)
 
@@ -34,4 +32,3 @@ Fill in as you go: which tool made which artefact (e.g. Figma for UI, draw.io fo
 ## Links
 
 - Figma prototype: (add link)
-- Task board: (add link)
