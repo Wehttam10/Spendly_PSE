@@ -1,0 +1,22 @@
+digraph G{rankdir=LR;nodesep=0.5;ranksep=1.1;fontname="Helvetica";node[fontname="Helvetica",fontsize=11];edge[fontname="Helvetica",fontsize=10];
+AS [shape=record,style=filled,fillcolor="#e9f7ec",label=<{<table border="0" cellborder="0" cellspacing="0" cellpadding="3"><tr><td><b>AccountController</b></td></tr><hr/><tr><td align="left" balign="left"></td></tr><hr/><tr><td align="left" balign="left">+register(name, email, password)<br/>+login(email, password)<br/>+logout()</td></tr></table>}>];
+BS [shape=record,style=filled,fillcolor="#e9f7ec",label=<{<table border="0" cellborder="0" cellspacing="0" cellpadding="3"><tr><td><b>BudgetController</b></td></tr><hr/><tr><td align="left" balign="left"></td></tr><hr/><tr><td align="left" balign="left">+setMonthlyBudget(month, amount)<br/>+allocate(category, amount)<br/>+getSummary(month)<br/>+checkAlert(allocation)<br/>+getForecast(allocation)</td></tr></table>}>];
+CS [shape=record,style=filled,fillcolor="#e9f7ec",label=<{<table border="0" cellborder="0" cellspacing="0" cellpadding="3"><tr><td><b>CategoryController</b></td></tr><hr/><tr><td align="left" balign="left"></td></tr><hr/><tr><td align="left" balign="left">+createCategory(name)<br/>+editCategory(id, name)<br/>+deleteCategory(id)</td></tr></table>}>];
+ES [shape=record,style=filled,fillcolor="#e9f7ec",label=<{<table border="0" cellborder="0" cellspacing="0" cellpadding="3"><tr><td><b>ExpenseController</b></td></tr><hr/><tr><td align="left" balign="left"></td></tr><hr/><tr><td align="left" balign="left">+addExpense(data)<br/>+editExpense(id, data)<br/>+deleteExpense(id)<br/>+getHistory(filter)</td></tr></table>}>];
+GC [shape=record,style=filled,fillcolor="#e9f7ec",label=<{<table border="0" cellborder="0" cellspacing="0" cellpadding="3"><tr><td><b>GoalController</b></td></tr><hr/><tr><td align="left" balign="left"></td></tr><hr/><tr><td align="left" balign="left">+createGoal(data)<br/>+editGoal(id, data)<br/>+deleteGoal(id)<br/>+addSaving(id, amount)<br/>+estimateCompletion(id)</td></tr></table>}>];
+DC [shape=record,style=filled,fillcolor="#e9f7ec",label=<{<table border="0" cellborder="0" cellspacing="0" cellpadding="3"><tr><td><b>DashboardController</b></td></tr><hr/><tr><td align="left" balign="left"></td></tr><hr/><tr><td align="left" balign="left">+getDashboard()</td></tr></table>}>];
+U [shape=record,style=filled,fillcolor="#eef6ff",label=<{<table border="0" cellborder="0" cellspacing="0" cellpadding="3"><tr><td><b>User</b></td></tr><hr/><tr><td align="left" balign="left"></td></tr></table>}>];
+M [shape=record,style=filled,fillcolor="#eef6ff",label=<{<table border="0" cellborder="0" cellspacing="0" cellpadding="3"><tr><td><b>MonthlyBudget<br/>BudgetAllocation</b></td></tr><hr/><tr><td align="left" balign="left"></td></tr></table>}>];
+C [shape=record,style=filled,fillcolor="#eef6ff",label=<{<table border="0" cellborder="0" cellspacing="0" cellpadding="3"><tr><td><b>ExpenseCategory</b></td></tr><hr/><tr><td align="left" balign="left"></td></tr></table>}>];
+E [shape=record,style=filled,fillcolor="#eef6ff",label=<{<table border="0" cellborder="0" cellspacing="0" cellpadding="3"><tr><td><b>Expense</b></td></tr><hr/><tr><td align="left" balign="left"></td></tr></table>}>];
+G [shape=record,style=filled,fillcolor="#eef6ff",label=<{<table border="0" cellborder="0" cellspacing="0" cellpadding="3"><tr><td><b>SavingGoal</b></td></tr><hr/><tr><td align="left" balign="left"></td></tr></table>}>];
+AS->U [style=dashed,arrowhead=vee,label="  uses  "];
+BS->M [style=dashed,arrowhead=vee,label="  uses  "];
+CS->C [style=dashed,arrowhead=vee,label="  uses  "];
+ES->E [style=dashed,arrowhead=vee,label="  uses  "];
+GC->G [style=dashed,arrowhead=vee,label="  uses  "];
+DC->M [style=dashed,arrowhead=vee,label="  uses  "];
+ES->M [style=dashed,arrowhead=vee,label="  updates spent  "];
+DC->E [style=dashed,arrowhead=vee];
+DC->G [style=dashed,arrowhead=vee];
+}
