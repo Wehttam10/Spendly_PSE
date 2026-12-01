@@ -1,0 +1,11 @@
+digraph G{rankdir=TB;nodesep=0.3;ranksep=0.55;fontname="Helvetica";node[fontname="Helvetica",fontsize=12,shape=box,style="rounded,filled",fillcolor="#eef6ff"];edge[fontname="Helvetica",fontsize=9];
+L[label="Login"];R[label="Register"];H[label="Home Dashboard",fillcolor="#fff3d6"];
+BP[label="Set Monthly Budget"];AL[label="Allocate Budget"];CT[label="Manage Categories"];BS[label="Budget Summary\n(with Spending Forecast)"];
+AE[label="Add Expense"];EH[label="Expense History"];EE[label="Edit / Delete Expense"];
+GL[label="Goals List"];CG[label="Create Goal"];GD[label="Goal Detail\n(progress, estimate)"];EG[label="Edit / Delete Goal"];AS[label="Add Savings"];
+L->R[label="Register"];R->L[label="after success"];L->H[label="Log in"];H->L[label="Log out"];
+H->BP;BP->AL[label="Next"];AL->BS[label="Save"];AL->CT[label="Edit categories"];CT->AL;
+H->BS;H->AE;AE->H[label="Save"];AE->BS[label="alert: view budget",style=dashed];
+H->EH;EH->EE[label="select"];EE->EH[label="save / delete"];
+H->GL;GL->CG[label="Add Goal"];CG->GL[label="Save"];GL->GD[label="select"];GD->AS;AS->GD[label="Save"];GD->EG;EG->GL;
+}

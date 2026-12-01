@@ -1,0 +1,19 @@
+digraph G{rankdir=TB;nodesep=0.6;ranksep=0.9;fontname="Helvetica";node[fontname="Helvetica",fontsize=11];edge[fontname="Helvetica",fontsize=10];
+User [shape=record,style=filled,fillcolor="#eef6ff",label=<{<table border="0" cellborder="0" cellspacing="0" cellpadding="3"><tr><td><b>User</b></td></tr><hr/><tr><td align="left" balign="left">-userId: String<br/>-name: String<br/>-email: String<br/>-passwordHash: String</td></tr></table>}>];
+MB [shape=record,style=filled,fillcolor="#eef6ff",label=<{<table border="0" cellborder="0" cellspacing="0" cellpadding="3"><tr><td><b>MonthlyBudget</b></td></tr><hr/><tr><td align="left" balign="left">-budgetId: String<br/>-month: Date<br/>-totalBudget: Decimal<br/>-/unallocated: Decimal</td></tr></table>}>];
+BA [shape=record,style=filled,fillcolor="#fff3d6",label=<{<table border="0" cellborder="0" cellspacing="0" cellpadding="3"><tr><td><b>BudgetAllocation<br/>(association class)</b></td></tr><hr/><tr><td align="left" balign="left">-allocatedAmount: Decimal<br/>-/spentAmount: Decimal<br/>-/remainingAmount: Decimal<br/>-/usagePercent: Decimal</td></tr><hr/><tr><td align="left" balign="left">+getAlertLevel(): AlertLevel<br/>+forecastMonthEnd(daysPassed, daysInMonth): Decimal</td></tr></table>}>];
+EC [shape=record,style=filled,fillcolor="#eef6ff",label=<{<table border="0" cellborder="0" cellspacing="0" cellpadding="3"><tr><td><b>ExpenseCategory</b></td></tr><hr/><tr><td align="left" balign="left">-categoryId: String<br/>-categoryName: String</td></tr></table>}>];
+EX [shape=record,style=filled,fillcolor="#eef6ff",label=<{<table border="0" cellborder="0" cellspacing="0" cellpadding="3"><tr><td><b>Expense</b></td></tr><hr/><tr><td align="left" balign="left">-expenseId: String<br/>-amount: Decimal<br/>-date: Date<br/>-note: String</td></tr></table>}>];
+SG [shape=record,style=filled,fillcolor="#eef6ff",label=<{<table border="0" cellborder="0" cellspacing="0" cellpadding="3"><tr><td><b>SavingGoal</b></td></tr><hr/><tr><td align="left" balign="left">-goalId: String<br/>-goalName: String<br/>-targetAmount: Decimal<br/>-savedAmount: Decimal<br/>-targetDate: Date<br/>-status: GoalStatus<br/>-/progressPercent: Decimal</td></tr><hr/><tr><td align="left" balign="left">+addSaving(amount: Decimal)<br/>+isAchieved(): Boolean<br/>+suggestedMonthlySaving(): Decimal<br/>+estimateCompletion(): Date<br/>+isOnTrack(): Boolean</td></tr></table>}>];
+GS [shape=record,style=filled,fillcolor="#f2f2f2",label=<{<table border="0" cellborder="0" cellspacing="0" cellpadding="3"><tr><td><b>«enumeration»<br/>GoalStatus</b></td></tr><hr/><tr><td align="left" balign="left">ACTIVE<br/>ACHIEVED</td></tr></table>}>];
+AL [shape=record,style=filled,fillcolor="#f2f2f2",label=<{<table border="0" cellborder="0" cellspacing="0" cellpadding="3"><tr><td><b>«enumeration»<br/>AlertLevel</b></td></tr><hr/><tr><td align="left" balign="left">NONE (&lt; 80%)<br/>WARNING (80%–100%)<br/>OVER_BUDGET (&gt; 100%)</td></tr></table>}>];
+User->MB [arrowhead=none,arrowtail=diamond,dir=back,taillabel="1",headlabel="0..*",labeldistance=2.2,label="  owns  "];
+User->EC [arrowhead=none,arrowtail=diamond,dir=back,taillabel="1",headlabel="0..*",labeldistance=2.2,label="  defines  "];
+User->SG [arrowhead=none,arrowtail=diamond,dir=back,taillabel="1",headlabel="0..*",labeldistance=2.2,label="  sets  "];
+MB->BA [arrowhead=none,arrowtail=diamond,dir=back,taillabel="1",headlabel="0..*",labeldistance=2.2,label="  is divided into  "];
+EC->BA [arrowhead=vee,taillabel="1",headlabel="0..*",labeldistance=2.2,label="  has limit per month in  "];
+EC->EX [arrowhead=vee,taillabel="1",headlabel="0..*",labeldistance=2.2,label="  classifies  "];
+SG->GS [arrowhead=vee,style=dashed,label="  status  "];
+BA->AL [arrowhead=vee,style=dashed,label="  returns  "];
+{rank=same;MB;EC;SG}
+}

@@ -1,0 +1,12 @@
+digraph G{rankdir=TB;nodesep=1.0;ranksep=1.3;fontname="Helvetica";node[fontname="Helvetica",fontsize=12];edge[fontname="Helvetica",fontsize=10];
+s[shape=circle,label="",width=0.25,style=filled,fillcolor=black];
+e[shape=doublecircle,label="",width=0.2,style=filled,fillcolor=black];
+A[shape=box,style="rounded,filled",fillcolor="#eef6ff",label="Active\nsavedAmount < targetAmount"];
+B[shape=box,style="rounded,filled",fillcolor="#e9f7ec",label="Achieved\nsavedAmount >= targetAmount"];
+s->A[label=" createGoal() [valid input]"];
+A->A[label=" addSaving()\n [saved + amount < target]"];
+A->B[label=" addSaving()\n [saved + amount >= target]"];
+B->A[label=" editGoal()\n [new target > saved]"];
+A->e[label=" deleteGoal()\n [confirmed]"];
+B->e[label=" deleteGoal()\n [confirmed]"];
+}

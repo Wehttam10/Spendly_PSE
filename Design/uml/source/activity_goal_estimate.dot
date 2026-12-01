@@ -1,0 +1,18 @@
+digraph G{rankdir=TB;nodesep=0.5;ranksep=0.4;fontname="Helvetica";node[fontname="Helvetica",fontsize=11,style=filled,fillcolor="#eef6ff"];edge[fontname="Helvetica",fontsize=10];
+s[shape=circle,label="",width=0.25,fillcolor=black];
+e[shape=doublecircle,label="",width=0.2,fillcolor=black];
+a1[shape=box,style="rounded,filled",label="Student opens Goal Progress"];
+d1[shape=diamond,label="Goal already Achieved?",fillcolor="#fff3d6"];
+r0[shape=box,style="rounded,filled",label="System shows Achieved,\nno estimate",fillcolor="#d9f2d9"];
+a2[shape=box,style="rounded,filled",label="System reads remaining amount,\ntarget date and saving history"];
+a3[shape=box,style="rounded,filled",label="Suggested monthly saving =\nremaining / months left (min. 1), rounded up"];
+d2[shape=diamond,label="Any saving added yet?",fillcolor="#fff3d6"];
+r1[shape=box,style="rounded,filled",label="Show suggested saving and\n\"Add savings to see an estimate\"",fillcolor="#ffe9c7"];
+a4[shape=box,style="rounded,filled",label="Average monthly saving =\nsaved / months since first saving"];
+a5[shape=box,style="rounded,filled",label="Estimated completion date =\nremaining / average monthly saving"];
+d3[shape=diamond,label="Estimate on or before\ntarget date?",fillcolor="#fff3d6"];
+o1[shape=box,style="rounded,filled",label="Mark goal On track",fillcolor="#d9f2d9"];
+o2[shape=box,style="rounded,filled",label="Mark goal Behind",fillcolor="#ffd6d6"];
+s->a1->d1;
+d1->r0[label=" Yes"];d1->a2[label=" No"];a2->a3->d2;d2->r1[label=" No"];d2->a4[label=" Yes"];a4->a5->d3;d3->o1[label=" Yes"];d3->o2[label=" No"];r0->e;r1->e;o1->e;o2->e;
+}

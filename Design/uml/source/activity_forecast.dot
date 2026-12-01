@@ -1,0 +1,15 @@
+digraph G{rankdir=TB;nodesep=0.5;ranksep=0.4;fontname="Helvetica";node[fontname="Helvetica",fontsize=11,style=filled,fillcolor="#eef6ff"];edge[fontname="Helvetica",fontsize=10];
+s[shape=circle,label="",width=0.25,fillcolor=black];
+e[shape=doublecircle,label="",width=0.2,fillcolor=black];
+a1[shape=box,style="rounded,filled",label="Student opens Budget Summary"];
+d1[shape=diamond,label="At least 3 days of\nthe month passed?",fillcolor="#fff3d6"];
+r1[shape=box,style="rounded,filled",label="System shows\n\"Not enough data yet\"",fillcolor="#ffe9c7"];
+a2[shape=box,style="rounded,filled",label="For each category with an allocation:\ndaily average = spent so far / days passed"];
+a3[shape=box,style="rounded,filled",label="Projected month-end spending =\ndaily average x days in the month"];
+d2[shape=diamond,label="Projection >\nallocation?",fillcolor="#fff3d6"];
+w1[shape=box,style="rounded,filled",label="Show projection with\nspending-pace warning (icon and text)",fillcolor="#ffe9c7"];
+a4[shape=box,style="rounded,filled",label="Show projection only"];
+a5[shape=box,style="rounded,filled",label="System shows the summary"];
+s->a1->d1;
+d1->r1[label=" No"];d1->a2[label=" Yes"];a2->a3->d2;d2->w1[label=" Yes"];d2->a4[label=" No"];w1->a5;a4->a5;r1->a5;a5->e;
+}
